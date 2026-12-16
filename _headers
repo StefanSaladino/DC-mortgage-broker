@@ -4,16 +4,43 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+
+/
+  Cache-Control: no-cache
 
 /*.html
   Cache-Control: no-cache
 
-/header.html
+/privacy
   Cache-Control: no-cache
 
+/thank-you
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
+/thank-you.html
+  X-Robots-Tag: noindex
+
+/header
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
+/header.html
+  X-Robots-Tag: noindex
+
+/footer
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
 /footer.html
+  X-Robots-Tag: noindex
+
+/robots.txt
+  Cache-Control: no-cache
+
+/sitemap.xml
   Cache-Control: no-cache
 
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
