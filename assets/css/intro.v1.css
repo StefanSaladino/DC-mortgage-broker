@@ -1,0 +1,79 @@
+/* Homepage brand intro: decorative, non-blocking and self-dismissing. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-name: dc-intro-exit) {
+    .site-intro[hidden] {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: grid !important;
+      place-items: center;
+      padding: 1.5rem;
+      overflow: hidden;
+      isolation: isolate;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 48%, #1b102b 0%, #0c0b12 45%, #050508 76%);
+      color: #f7f3ff;
+      text-align: center;
+      animation: dc-intro-exit 1.35s cubic-bezier(.25,.8,.25,1) both;
+    }
+
+    .site-intro__brand {
+      display: grid;
+      justify-items: center;
+      gap: .85rem;
+      width: min(100%, 23rem);
+      animation: dc-intro-brand 1.35s cubic-bezier(.22,.75,.25,1) both;
+    }
+
+    .site-intro__logo {
+      width: clamp(8.5rem, 35vw, 12rem);
+      height: auto;
+      margin: 0 auto .45rem;
+    }
+
+    .site-intro__name {
+      font-size: clamp(1.65rem, 6vw, 2.45rem);
+      font-weight: 650;
+      line-height: 1.15;
+      letter-spacing: -.045em;
+    }
+
+    .site-intro__title {
+      color: #b8adca;
+      font-size: clamp(.65rem, 2.5vw, .76rem);
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .site-intro__line {
+      width: 4rem;
+      height: 2px;
+      margin-top: .65rem;
+      background: linear-gradient(90deg, #6f35ff, #d8b4ff);
+      transform-origin: center;
+      animation: dc-intro-line .85s cubic-bezier(.2,.7,.2,1) both;
+    }
+
+    /* Keyboard navigation immediately reveals the real page. */
+    body:focus-within .site-intro[hidden] {
+      display: none !important;
+    }
+
+    @keyframes dc-intro-exit {
+      0%, 66% { opacity: 1; visibility: visible; }
+      99% { opacity: 0; visibility: visible; }
+      100% { opacity: 0; visibility: hidden; }
+    }
+
+    @keyframes dc-intro-brand {
+      0% { opacity: 0; transform: translateY(8px) scale(.985); }
+      32%, 65% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-5px) scale(1.01); }
+    }
+
+    @keyframes dc-intro-line {
+      0%, 12% { opacity: 0; transform: scaleX(0); }
+      80%, 100% { opacity: 1; transform: scaleX(1); }
+    }
+  }
+}
