@@ -4,11 +4,11 @@ This repository is a static HTML/CSS/JS website. No package installation or fram
 
 ## Build contexts
 
-- Production: CONTEXT=production node scripts/build.mjs. The production crawl policy and sitemap remain available. Set URL=https://davidcolavita.com for a local test of the production-only Netlify alias redirect. Netlify supplies URL and CONTEXT in real builds.
-- Preview/branch/local: CONTEXT=deploy-preview node scripts/build.mjs (or branch-deploy). All published paths receive X-Robots-Tag: noindex; robots.txt permits crawling to see that directive but omits the sitemap pointer. No production redirect is published.
+- Production: CONTEXT=production node scripts/build.mjs. The production crawl policy and sitemap remain available. Netlify supplies CONTEXT in real builds.
+- Preview/branch/local: CONTEXT=deploy-preview node scripts/build.mjs (or branch-deploy). All published paths receive X-Robots-Tag: noindex; robots.txt permits crawling to see that directive but omits the sitemap pointer. No redirect rules are published.
 - The default is non-production/noindex if CONTEXT is missing or unexpected. Never set CONTEXT=production on a preview.
 - The dashboard controls production branch, branch deploys, Deploy Previews, domain aliases and form detection. Keep main as production and use an unmerged PR for review.
-- Keep davidcolavita.com as the primary canonical domain. Confirm www redirects automatically in Netlify; the build only enables the netlify.app alias redirect when URL exactly matches the canonical origin. Confirm live canonical URLs and status codes before release.
+- Keep all existing domain aliases, canonical URLs and dashboard routing settings unchanged. No new redirects or rewrites are introduced.
 
 ## Caching and security
 
@@ -19,9 +19,9 @@ Header/footer partials and thank-you pages are excluded from indexing, including
 ## Release gate
 
 1. Build both contexts and compare the published HTML with source; the build asserts that both existing static Netlify form definitions remain intact and HTML is copied verbatim.
-2. Check Deploy Preview headers (noindex, CSP and cache policy), root, privacy, thank-you and partial endpoints. Confirm both crawler files and no production redirect from preview.
+2. Check Deploy Preview headers (noindex, CSP and cache policy), root, privacy, thank-you and partial endpoints. Confirm both crawler files, all existing paths and no new redirects. Test a nonexistent nested URL for the custom 404 response.
 3. Confirm the original site, loader, ticker, navigation, modal, calculator, cookies and mobile layout. Do not submit forms against real notification recipients without approval; confirm dashboard form detection and run an approved test.
 4. Measure Lighthouse and real-user Core Web Vitals separately; do not infer scores from source. Large favicon/headshot assets are potential later optimization candidates; no visual asset changes are included.
 5. After explicit approval, merge to main, verify production has no global noindex, confirm canonical redirects, forms and monitoring. If needed, restore the prior successful Netlify production deploy or revert the commit.
 
-No new pages, visible content, analytics, CRM or calculator changes are included in this infrastructure pass.
+The only added page is the branded 404 fallback. It uses root-relative links and existing styles so it works at missing nested paths. It is not included in the sitemap. No other pages, visible content, analytics, CRM or calculator changes are included in this infrastructure pass.

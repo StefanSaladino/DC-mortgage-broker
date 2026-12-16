@@ -9,7 +9,7 @@ const production = process.env.CONTEXT === "production";
 const canonical = "https://davidcolavita.com";
 const publicFiles = [
   "index.html", "privacy.html", "thank-you.html", "header.html",
-  "footer.html", "robots.txt", "sitemap.xml"
+  "footer.html", "404.html", "robots.txt", "sitemap.xml"
 ];
 
 // Fail before publishing an incomplete site.
@@ -36,15 +36,6 @@ if (!production) {
   writeFileSync(join(out, "robots.txt"), "User-agent: *\nAllow: /\n");
 }
 writeFileSync(join(out, "_headers"), headers);
-
-// Keep the preview on its own host. Never redirect a preview to production.
-// Only enable the production alias rule when Netlify confirms the canonical
-// primary domain, so an unexpected domain setting cannot create a loop.
-if (production && process.env.URL?.replace(/\/$/, "") === canonical) {
-  cpSync(join(root, "_redirects"), join(out, "_redirects"));
-} else if (production) {
-  console.warn("Canonical alias redirect not enabled: verify Netlify primary URL.");
-}
 
 // Guard the visual and functional contract: published HTML is byte-identical.
 for (const file of publicFiles.filter(name => name.endsWith(".html"))) {

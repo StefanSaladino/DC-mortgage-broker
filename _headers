@@ -36,6 +36,13 @@
 /footer.html
   X-Robots-Tag: noindex
 
+/404.html
+  X-Robots-Tag: noindex
+
+/404
+  Cache-Control: no-cache
+  X-Robots-Tag: noindex
+
 /robots.txt
   Cache-Control: no-cache
 

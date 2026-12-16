@@ -1,2 +1,0 @@
-# Production-only: scripts/build.mjs publishes this only when URL matches the canonical domain.
-https://davidcolavita.netlify.app/* https://davidcolavita.com/:splat 301!
