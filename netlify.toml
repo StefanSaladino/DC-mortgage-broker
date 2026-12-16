@@ -1,0 +1,7 @@
+# Static site: no dependencies, serverless functions, or framework required.
+[build]
+  command = "node scripts/build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
