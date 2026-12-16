@@ -26,7 +26,7 @@
     }
 
     .site-intro__logo {
-      width: clamp(8.5rem, 35vw, 12rem);
+      width: min(100%, 19rem);
       height: auto;
       margin: 0 auto .45rem;
     }
